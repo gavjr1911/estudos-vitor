@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciências - Atividades Interativas</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap');
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --green-dark:#2d6a4f;--green-mid:#40916c;--green-light:#52b788;--green-pale:#b7e4c7;--green-bg:#d8f3dc;
+            --yellow:#ffd60a;--yellow-light:#fff3b0;--orange:#fb8500;--red:#e63946;--blue:#0077b6;--blue-light:#90e0ef;
+            --purple:#7b2cbf;--pink:#ff6b9d;--white:#ffffff;--gray-light:#f8f9fa;
+            --shadow:0 4px 15px rgba(0,0,0,0.1);--shadow-hover:0 8px 25px rgba(0,0,0,0.15);
+        }
+        body{font-family:'Nunito',sans-serif;background:var(--green-bg);min-height:100vh;overflow-x:hidden}
+
+        /* === IMAGES === */
+        .ill{border-radius:16px;object-fit:contain;display:block;margin:0 auto}
+        .ill-sm{width:60px;height:60px;border-radius:12px}
+        .ill-md{width:100px;height:100px}
+        .ill-lg{width:160px;height:160px}
+        .ill-xl{width:200px;height:200px}
+        .ill-card{width:80px;height:80px;border-radius:14px}
+        .ill-face{width:60px;height:60px;border-radius:50%}
+        .ill-face-lg{width:80px;height:80px;border-radius:50%}
+        .ill-scene{width:180px;height:180px;border-radius:18px;margin-bottom:10px}
+        .ill-match{width:65px;height:65px;border-radius:12px}
+        .ill-mascot{width:140px;height:140px;border-radius:20px;border:4px solid var(--green-pale)}
+        .ill-trophy{width:140px;height:140px;border-radius:20px}
+        .ill-obj{width:36px;height:36px;border-radius:8px}
+        .ill-obj-sm{width:24px;height:24px;border-radius:6px}
+
+        /* === HOME === */
+        .home-screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;
+            background:linear-gradient(135deg,var(--green-bg) 0%,var(--green-pale) 50%,var(--yellow-light) 100%);position:relative;overflow:hidden}
+        .home-screen::before{content:'';position:absolute;top:-50px;left:-50px;width:200px;height:200px;background:var(--green-light);border-radius:50%;opacity:.2;animation:float 6s ease-in-out infinite}
+        .home-screen::after{content:'';position:absolute;bottom:-30px;right:-30px;width:150px;height:150px;background:var(--yellow);border-radius:50%;opacity:.2;animation:float 8s ease-in-out infinite reverse}
+        @keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-30px) rotate(5deg)}}
+        .home-mascot{margin-bottom:10px;animation:bounce 2s ease-in-out infinite;position:relative;z-index:1}
+        @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+        .home-title{font-family:'Fredoka One',cursive;font-size:clamp(2rem,5vw,3.5rem);color:var(--green-dark);text-align:center;margin-bottom:10px;text-shadow:2px 2px 0px var(--green-pale);position:relative;z-index:1}
+        .home-subtitle{font-size:clamp(1rem,2.5vw,1.4rem);color:var(--green-mid);text-align:center;margin-bottom:40px;font-weight:700;position:relative;z-index:1}
+        .activities-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:900px;width:100%;padding:0 20px;position:relative;z-index:1}
+        .activity-card{background:var(--white);border-radius:20px;padding:25px;text-align:center;cursor:pointer;transition:all .3s ease;box-shadow:var(--shadow);border:3px solid transparent;position:relative;overflow:hidden}
+        .activity-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+        .activity-card:active{transform:translateY(-2px) scale(.98)}
+        .activity-card .card-icon{margin-bottom:10px;display:flex;justify-content:center}
+        .activity-card .card-title{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--green-dark);margin-bottom:8px}
+        .activity-card .card-desc{font-size:.85rem;color:#666;line-height:1.4}
+        .activity-card.card-green{border-color:var(--green-light)}.activity-card.card-green:hover{background:linear-gradient(135deg,#fff 80%,var(--green-pale))}
+        .activity-card.card-blue{border-color:var(--blue-light)}.activity-card.card-blue:hover{background:linear-gradient(135deg,#fff 80%,#caf0f8)}
+        .activity-card.card-orange{border-color:var(--orange)}.activity-card.card-orange:hover{background:linear-gradient(135deg,#fff 80%,#ffe8cc)}
+        .activity-card.card-purple{border-color:var(--purple)}.activity-card.card-purple:hover{background:linear-gradient(135deg,#fff 80%,#e8d5f5)}
+        .activity-card.card-pink{border-color:var(--pink)}.activity-card.card-pink:hover{background:linear-gradient(135deg,#fff 80%,#ffe0eb)}
+        .activity-card.card-yellow{border-color:var(--yellow)}.activity-card.card-yellow:hover{background:linear-gradient(135deg,#fff 80%,var(--yellow-light))}
+        .card-badge{position:absolute;top:10px;right:10px;background:var(--green-light);color:white;font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:20px}
+        .card-badge.cap2{background:var(--purple)}
+
+        /* === ACTIVITY SCREEN === */
+        .activity-screen{display:none;min-height:100vh;padding:20px;padding-bottom:100px}
+        .activity-screen.active{display:block}
+        .activity-header{display:flex;align-items:center;gap:15px;margin-bottom:30px;max-width:800px;margin-left:auto;margin-right:auto}
+        .btn-back{background:var(--white);border:none;width:50px;height:50px;border-radius:50%;font-size:1.5rem;cursor:pointer;box-shadow:var(--shadow);transition:all .2s;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .btn-back:hover{transform:scale(1.1)}
+        .activity-header-text h2{font-family:'Fredoka One',cursive;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--green-dark)}
+        .activity-header-text p{font-size:.9rem;color:var(--green-mid);font-weight:600}
+        .activity-content{max-width:800px;margin:0 auto}
+
+        /* === PROGRESS === */
+        .progress-container{background:var(--white);border-radius:20px;padding:15px 20px;margin-bottom:25px;box-shadow:var(--shadow)}
+        .progress-label{font-weight:700;color:var(--green-dark);font-size:.9rem;margin-bottom:8px;display:flex;justify-content:space-between}
+        .progress-bar{background:var(--green-bg);border-radius:10px;height:14px;overflow:hidden}
+        .progress-fill{background:linear-gradient(90deg,var(--green-light),var(--green-mid));height:100%;border-radius:10px;transition:width .5s ease;position:relative}
+        .progress-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:shimmer 2s infinite}
+        @keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+        /* === QUIZ === */
+        .quiz-card{background:var(--white);border-radius:20px;padding:30px;margin-bottom:20px;box-shadow:var(--shadow)}
+        .quiz-question-number{display:inline-block;background:var(--green-light);color:white;font-weight:800;font-size:.85rem;padding:4px 14px;border-radius:20px;margin-bottom:15px}
+        .quiz-illustration{text-align:center;margin-bottom:15px;display:flex;justify-content:center}
+        .quiz-question{font-size:clamp(1.1rem,2.5vw,1.3rem);font-weight:700;color:#333;margin-bottom:20px;line-height:1.5}
+        .quiz-options{display:flex;flex-direction:column;gap:12px}
+        .quiz-option{background:var(--gray-light);border:3px solid #e9ecef;border-radius:15px;padding:15px 20px;font-size:1.05rem;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px;color:#333}
+        .quiz-option:hover{border-color:var(--green-light);background:var(--green-bg);transform:translateX(5px)}
+        .quiz-option.correct{border-color:var(--green-light);background:var(--green-bg);color:var(--green-dark);animation:correctPulse .5s}
+        .quiz-option.wrong{border-color:var(--red);background:#ffe0e3;color:var(--red);animation:shake .5s}
+        .quiz-option.disabled{pointer-events:none;opacity:.6}
+        .quiz-option .option-letter{background:var(--green-mid);color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;flex-shrink:0}
+        .quiz-option.wrong .option-letter{background:var(--red)}
+        @keyframes correctPulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+        @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+        .quiz-feedback{margin-top:15px;padding:15px;border-radius:12px;font-weight:700;font-size:1rem;display:none;align-items:center;gap:10px;line-height:1.5}
+        .quiz-feedback.show{display:flex}
+        .quiz-feedback.correct{background:var(--green-bg);color:var(--green-dark)}
+        .quiz-feedback.wrong{background:#ffe0e3;color:var(--red)}
+        .btn-next{display:none;margin-top:20px;background:linear-gradient(135deg,var(--green-light),var(--green-mid));color:white;border:none;padding:14px 35px;border-radius:30px;font-family:'Nunito',sans-serif;font-size:1.1rem;font-weight:800;cursor:pointer;transition:all .3s;box-shadow:0 4px 15px rgba(64,145,108,.3);width:100%}
+        .btn-next.show{display:block}
+        .btn-next:hover{transform:translateY(-2px)}
+
+        /* === DRAG & DROP === */
+        .drag-container{background:var(--white);border-radius:20px;padding:25px;margin-bottom:20px;box-shadow:var(--shadow)}
+        .drag-instruction{font-size:1.1rem;font-weight:700;color:#333;margin-bottom:20px;text-align:center;line-height:1.5}
+        .drag-items-pool{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:30px;min-height:60px;padding:15px;background:var(--gray-light);border-radius:15px;border:2px dashed #dee2e6}
+        .drag-item{background:var(--white);border:3px solid var(--green-light);border-radius:15px;padding:10px 18px;font-weight:700;font-size:1rem;cursor:grab;transition:all .2s;display:flex;align-items:center;gap:10px;user-select:none}
+        .drag-item:active{cursor:grabbing;transform:scale(1.05)}
+        .drag-item.placed{opacity:.3;pointer-events:none}
+        .drag-item.selected-drag{outline:3px solid var(--green-mid);outline-offset:2px}
+        .drop-zones{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+        .drop-zone{border:3px dashed #dee2e6;border-radius:20px;padding:20px;min-height:200px;text-align:center;transition:all .3s}
+        .drop-zone.highlight{border-color:var(--green-light);background:var(--green-bg)}
+        .drop-zone-title{font-family:'Fredoka One',cursive;font-size:1.1rem;margin-bottom:15px;padding:8px 15px;border-radius:10px;display:inline-block}
+        .zone-antigo .drop-zone-title{background:#fde8cd;color:#b5651d}
+        .zone-moderno .drop-zone-title{background:#caf0f8;color:var(--blue)}
+        .drop-zone-items{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:50px}
+        .dropped-item{background:var(--white);border:2px solid var(--green-light);border-radius:12px;padding:8px 14px;font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:6px;animation:popIn .3s}
+        .dropped-item.wrong-place{border-color:var(--red);background:#fff0f0}
+        @keyframes popIn{0%{transform:scale(0);opacity:0}80%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+
+        /* === MATCHING === */
+        .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px}
+        .match-column-title{font-family:'Fredoka One',cursive;font-size:1rem;text-align:center;padding:10px;border-radius:12px;margin-bottom:10px}
+        .match-left-title{background:var(--green-bg);color:var(--green-dark)}
+        .match-right-title{background:#e8d5f5;color:var(--purple)}
+        .match-item{background:var(--white);border:3px solid #e9ecef;border-radius:15px;padding:12px;text-align:center;cursor:pointer;transition:all .2s;font-weight:700;font-size:.95rem}
+        .match-item:hover{transform:scale(1.03);box-shadow:var(--shadow)}
+        .match-item.selected{border-color:var(--green-light);background:var(--green-bg)}
+        .match-item.matched{border-color:var(--green-light);background:var(--green-bg);pointer-events:none;opacity:.7}
+        .match-item.wrong-match{animation:shake .5s;border-color:var(--red);background:#ffe0e3}
+        .match-item .match-icon{display:flex;justify-content:center;margin-bottom:6px}
+
+        /* === EMOTIONS === */
+        .emotion-scene{background:var(--white);border-radius:20px;padding:25px;margin-bottom:20px;box-shadow:var(--shadow);text-align:center}
+        .scene-illustration{margin-bottom:15px;display:flex;justify-content:center}
+        .scene-text{font-size:1.15rem;font-weight:700;color:#333;margin-bottom:20px;line-height:1.5}
+        .emotion-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+        .emotion-btn{background:var(--gray-light);border:3px solid #e9ecef;border-radius:15px;padding:12px;cursor:pointer;transition:all .2s;text-align:center}
+        .emotion-btn:hover{border-color:var(--purple);background:#f3e8ff;transform:translateY(-3px)}
+        .emotion-btn .emotion-face{display:flex;justify-content:center;margin-bottom:5px}
+        .emotion-btn .emotion-name{font-weight:700;font-size:.85rem;color:#555}
+        .emotion-btn.correct{border-color:var(--green-light);background:var(--green-bg)}
+        .emotion-btn.wrong{border-color:var(--red);background:#ffe0e3}
+
+        /* === TRUE/FALSE === */
+        .tf-card{background:var(--white);border-radius:20px;padding:25px;margin-bottom:20px;box-shadow:var(--shadow)}
+        .tf-illustration{display:flex;justify-content:center;margin-bottom:15px}
+        .tf-statement{font-size:1.15rem;font-weight:700;color:#333;margin-bottom:20px;text-align:center;line-height:1.5}
+        .tf-buttons{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+        .tf-btn{border:3px solid #e9ecef;border-radius:15px;padding:18px;font-size:1.1rem;font-weight:800;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Nunito',sans-serif}
+        .tf-btn-true{background:#e8f5e9;color:var(--green-dark)}.tf-btn-true:hover{background:var(--green-bg);border-color:var(--green-light)}
+        .tf-btn-false{background:#fce4ec;color:var(--red)}.tf-btn-false:hover{background:#ffe0e3;border-color:var(--red)}
+        .tf-btn.correct{border-color:var(--green-light);background:var(--green-bg);color:var(--green-dark);animation:correctPulse .5s}
+        .tf-btn.wrong{border-color:var(--red);background:#ffe0e3;color:var(--red);animation:shake .5s}
+
+        /* === INFO & LEARN === */
+        .info-box{background:var(--yellow-light);border:3px solid var(--yellow);border-radius:15px;padding:20px;margin-bottom:20px;display:flex;align-items:flex-start;gap:12px}
+        .info-box .info-text{font-weight:600;color:#666;line-height:1.6;font-size:.95rem}
+        .info-box .info-text strong{color:#333}
+        .learn-card{background:var(--white);border-radius:20px;padding:25px;margin-bottom:20px;box-shadow:var(--shadow)}
+        .learn-card h3{font-family:'Fredoka One',cursive;color:var(--green-dark);font-size:1.2rem;margin-bottom:15px;display:flex;align-items:center;gap:10px}
+        .learn-card p{font-size:1.05rem;line-height:1.7;color:#444;margin-bottom:12px}
+        .learn-card .highlight{background:var(--yellow-light);padding:2px 8px;border-radius:5px;font-weight:700;color:#333}
+        .learn-card .learn-img{display:flex;justify-content:center;margin:15px 0}
+
+        /* === HYPOTHESIS === */
+        .hypothesis-card{background:var(--white);border-radius:20px;padding:25px;margin-bottom:20px;box-shadow:var(--shadow)}
+        .hypothesis-scenario{background:var(--green-bg);border-radius:15px;padding:20px;margin-bottom:20px;text-align:center}
+        .hypothesis-scenario .scenario-icon{display:flex;justify-content:center;margin-bottom:10px}
+        .hypothesis-scenario .scenario-text{font-weight:700;color:var(--green-dark);font-size:1.05rem;line-height:1.5}
+        .hypothesis-label{font-weight:700;color:var(--purple);font-size:1rem;margin-bottom:12px}
+        .hypothesis-options{display:flex;flex-direction:column;gap:10px}
+        .hypothesis-option{background:var(--gray-light);border:3px solid #e9ecef;border-radius:15px;padding:14px 18px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .2s;text-align:left}
+        .hypothesis-option:hover{border-color:var(--purple);background:#f3e8ff}
+        .hypothesis-option.correct{border-color:var(--green-light);background:var(--green-bg);color:var(--green-dark)}
+        .hypothesis-option.wrong{border-color:var(--red);background:#ffe0e3;color:var(--red)}
+
+        /* === RESULT === */
+        .result-screen{display:none;text-align:center;padding:40px 20px}
+        .result-screen.active{display:block}
+        .result-trophy{animation:bounce 2s ease-in-out infinite;display:flex;justify-content:center}
+        .result-title{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--green-dark);margin:20px 0 10px}
+        .result-score{font-size:1.2rem;font-weight:700;color:var(--green-mid);margin-bottom:10px}
+        .result-message{font-size:1rem;color:#666;max-width:500px;margin:0 auto 30px;line-height:1.6}
+        .result-stars{margin-bottom:30px;font-size:3rem}
+        .btn-restart{background:linear-gradient(135deg,var(--green-light),var(--green-mid));color:white;border:none;padding:16px 40px;border-radius:30px;font-family:'Nunito',sans-serif;font-size:1.1rem;font-weight:800;cursor:pointer;transition:all .3s;box-shadow:0 4px 15px rgba(64,145,108,.3)}
+        .btn-restart:hover{transform:translateY(-3px)}
+        .score-display{position:fixed;top:20px;right:20px;background:var(--white);border-radius:15px;padding:10px 20px;box-shadow:var(--shadow);z-index:100;display:none;align-items:center;gap:8px;font-weight:800;color:var(--green-dark)}
+        .score-display.show{display:flex}
+        .confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1000;overflow:hidden}
+        .confetti{position:absolute;width:10px;height:10px;top:-10px;animation:confettiFall linear forwards}
+        @keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+        @media(max-width:600px){
+            .activities-grid{grid-template-columns:1fr}
+            .drop-zones{grid-template-columns:1fr}
+            .match-grid{grid-template-columns:1fr}
+            .emotion-options{grid-template-columns:repeat(2,1fr)}
+            .ill-scene{width:140px;height:140px}
+        }
+    </style>
+</head>
+<body>
+
+<div class="score-display" id="scoreDisplay">&#11088; <span id="scoreText">0 pontos</span></div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- HOME -->
+<div class="home-screen" id="homeScreen">
+    <div class="home-mascot"><img src="images/mascot.png" alt="Mascote Cientista" class="ill ill-mascot"></div>
+    <h1 class="home-title">Aventura na Ciência!</h1>
+    <p class="home-subtitle">Escolha uma atividade para começar a explorar</p>
+    <div class="activities-grid">
+        <div class="activity-card card-green" onclick="startActivity('quiz')">
+            <span class="card-badge">Cap. 1</span>
+            <div class="card-icon"><img src="images/icon_quiz.png" alt="" class="ill ill-card"></div>
+            <div class="card-title">Quiz da Ciência</div>
+            <div class="card-desc">Perguntas sobre como a ciência funciona</div>
+        </div>
+        <div class="activity-card card-blue" onclick="startActivity('scientists')">
+            <span class="card-badge">Cap. 1</span>
+            <div class="card-icon"><img src="images/icon_scientists.png" alt="" class="ill ill-card"></div>
+            <div class="card-title">Tipos de Cientistas</div>
+            <div class="card-desc">Conecte cada cientista com o que ele estuda</div>
+        </div>
+        <div class="activity-card card-orange" onclick="startActivity('dragdrop')">
+            <span class="card-badge">Cap. 1</span>
+            <div class="card-icon"><img src="images/icon_oldmodern.png" alt="" class="ill ill-card"></div>
+            <div class="card-title">Antigo ou Moderno?</div>
+            <div class="card-desc">Separe os objetos antigos dos modernos</div>
+        </div>
+        <div class="activity-card card-yellow" onclick="startActivity('hypothesis')">
+            <span class="card-badge">Cap. 1</span>
+            <div class="card-icon"><img src="images/icon_hypothesis.png" alt="" class="ill ill-card"></div>
+            <div class="card-title">Criando Hipóteses</div>
+            <div class="card-desc">Aprenda a criar hipóteses como um cientista</div>
+        </div>
+        <div class="activity-card card-purple" onclick="startActivity('emotions')">
+            <span class="card-badge cap2">Cap. 2</span>
+            <div class="card-icon"><img src="images/icon_emotions.png" alt="" class="ill ill-card"></div>
+            <div class="card-title">Emoções e Situações</div>
+            <div class="card-desc">Descubra qual emoção combina com cada situação</div>
+        </div>
+        <div class="activity-card card-pink" onclick="startActivity('truefalse')">
+            <span class="card-badge cap2">Cap. 2</span>
+            <div class="card-icon"><img src="images/icon_truefalse.png" alt="" class="ill ill-card"></div>
+            <div class="card-title">Verdadeiro ou Falso?</div>
+            <div class="card-desc">Teste o que você sabe sobre expressões e emoções</div>
+        </div>
+    </div>
+</div>
+
+<!-- QUIZ -->
+<div class="activity-screen" id="activity-quiz">
+    <div class="activity-header">
+        <button class="btn-back" onclick="goHome()">&#8592;</button>
+        <div class="activity-header-text"><h2>Quiz da Ciência</h2><p>Capítulo 1 - Como a Ciência Começa</p></div>
+    </div>
+    <div class="activity-content">
+        <div class="progress-container"><div class="progress-label"><span>Progresso</span><span id="quizProgressText">0 de 6</span></div><div class="progress-bar"><div class="progress-fill" id="quizProgressFill" style="width:0%"></div></div></div>
+        <div class="info-box">
+            <img src="images/icon_quiz.png" class="ill ill-sm" alt="">
+            <span class="info-text">Lembre-se: a ciência começa com <strong>curiosidade</strong>! Observar, fazer perguntas e criar hipóteses são os primeiros passos.</span>
+        </div>
+        <div id="quizContainer"></div>
+    </div>
+</div>
+
+<!-- SCIENTISTS -->
+<div class="activity-screen" id="activity-scientists">
+    <div class="activity-header">
+        <button class="btn-back" onclick="goHome()">&#8592;</button>
+        <div class="activity-header-text"><h2>Tipos de Cientistas</h2><p>Capítulo 1 - Ciência para Todos</p></div>
+    </div>
+    <div class="activity-content">
+        <div class="info-box">
+            <img src="images/icon_scientists.png" class="ill ill-sm" alt="">
+            <span class="info-text">Toque no cientista e depois toque no que ele estuda para fazer a <strong>conexão</strong>!</span>
+        </div>
+        <div class="progress-container"><div class="progress-label"><span>Conexões feitas</span><span id="matchProgressText">0 de 5</span></div><div class="progress-bar"><div class="progress-fill" id="matchProgressFill" style="width:0%"></div></div></div>
+        <div id="matchContainer"></div>
+    </div>
+</div>
+
+<!-- DRAG DROP -->
+<div class="activity-screen" id="activity-dragdrop">
+    <div class="activity-header">
+        <button class="btn-back" onclick="goHome()">&#8592;</button>
+        <div class="activity-header-text"><h2>Antigo ou Moderno?</h2><p>Capítulo 1 - A Ciência está em Todo Lugar</p></div>
+    </div>
+    <div class="activity-content">
+        <div class="info-box">
+            <img src="images/icon_oldmodern.png" class="ill ill-sm" alt="">
+            <span class="info-text">Toque em um objeto e depois toque na caixa certa: <strong>Antigo</strong> ou <strong>Moderno</strong>!</span>
+        </div>
+        <div class="progress-container"><div class="progress-label"><span>Objetos classificados</span><span id="dragProgressText">0 de 8</span></div><div class="progress-bar"><div class="progress-fill" id="dragProgressFill" style="width:0%"></div></div></div>
+        <div class="drag-container" id="dragContainer"></div>
+    </div>
+</div>
+
+<!-- HYPOTHESIS -->
+<div class="activity-screen" id="activity-hypothesis">
+    <div class="activity-header">
+        <button class="btn-back" onclick="goHome()">&#8592;</button>
+        <div class="activity-header-text"><h2>Criando Hipóteses</h2><p>Capítulo 1 - Criando Hipóteses</p></div>
+    </div>
+    <div class="activity-content">
+        <div class="learn-card">
+            <h3><img src="images/icon_hypothesis.png" class="ill" style="width:36px;height:36px;border-radius:8px"> O que é uma Hipótese?</h3>
+            <p>Uma <span class="highlight">hipótese</span> é uma ideia que inventamos para tentar explicar algo. É como um palpite inteligente!</p>
+            <p>Quando vemos algo e ficamos curiosos, primeiro fazemos uma <strong>pergunta</strong>. Depois, imaginamos uma <strong>resposta</strong> — essa resposta é a nossa hipótese!</p>
+            <p>Depois, precisamos <strong>investigar</strong> para descobrir se está certa ou errada.</p>
+        </div>
+        <div class="progress-container"><div class="progress-label"><span>Progresso</span><span id="hypProgressText">0 de 4</span></div><div class="progress-bar"><div class="progress-fill" id="hypProgressFill" style="width:0%"></div></div></div>
+        <div id="hypothesisContainer"></div>
+    </div>
+</div>
+
+<!-- EMOTIONS -->
+<div class="activity-screen" id="activity-emotions">
+    <div class="activity-header">
+        <button class="btn-back" onclick="goHome()">&#8592;</button>
+        <div class="activity-header-text"><h2>Emoções e Situações</h2><p>Capítulo 2 - Expressões do Meu Rosto</p></div>
+    </div>
+    <div class="activity-content">
+        <div class="learn-card">
+            <h3><img src="images/face_happy.png" class="ill ill-face" alt=""> Você sabia?</h3>
+            <p>Os <strong>músculos do nosso rosto</strong> se mexem para mostrar o que sentimos por dentro. Isso se chama <span class="highlight">expressão facial</span>!</p>
+            <p>Uma <span class="highlight">emoção</span> é a resposta que o nosso cérebro dá quando vivemos alguma coisa — ele faz a gente sentir algo: alegria, medo, tristeza, surpresa...</p>
+            <div class="learn-img"><img src="images/icon_emotions.png" class="ill ill-lg" alt=""></div>
+        </div>
+        <div class="progress-container"><div class="progress-label"><span>Progresso</span><span id="emotionProgressText">0 de 6</span></div><div class="progress-bar"><div class="progress-fill" id="emotionProgressFill" style="width:0%"></div></div></div>
+        <div id="emotionContainer"></div>
+    </div>
+</div>
+
+<!-- TRUE/FALSE -->
+<div class="activity-screen" id="activity-truefalse">
+    <div class="activity-header">
+        <button class="btn-back" onclick="goHome()">&#8592;</button>
+        <div class="activity-header-text"><h2>Verdadeiro ou Falso?</h2><p>Capítulo 2 - Emoções e Expressões</p></div>
+    </div>
+    <div class="activity-content">
+        <div class="progress-container"><div class="progress-label"><span>Progresso</span><span id="tfProgressText">0 de 7</span></div><div class="progress-bar"><div class="progress-fill" id="tfProgressFill" style="width:0%"></div></div></div>
+        <div id="tfContainer"></div>
+    </div>
+</div>
+
+<!-- RESULT -->
+<div class="result-screen" id="resultScreen">
+    <div class="result-trophy" id="resultEmoji"></div>
+    <h2 class="result-title" id="resultTitle">Parabéns!</h2>
+    <div class="result-stars" id="resultStars"></div>
+    <div class="result-score" id="resultScore"></div>
+    <div class="result-message" id="resultMessage"></div>
+    <button class="btn-restart" onclick="goHome()">&#127968; Voltar ao Início</button>
+</div>
+
+<script>
+const IMG = 'images/';
+let totalScore = 0, currentActivity = null;
+
+// === AUDIO ===
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function ensureAudio(){if(!audioCtx)audioCtx=new AudioCtx()}
+function playSound(type){try{ensureAudio();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);g.gain.value=.1;if(type==='correct'){o.frequency.value=523;o.type='sine';g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.3);o.start();o.stop(audioCtx.currentTime+.3);setTimeout(()=>{const o2=audioCtx.createOscillator(),g2=audioCtx.createGain();o2.connect(g2);g2.connect(audioCtx.destination);g2.gain.value=.1;o2.frequency.value=659;o2.type='sine';g2.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.3);o2.start();o2.stop(audioCtx.currentTime+.3)},150)}else if(type==='wrong'){o.frequency.value=200;o.type='sawtooth';g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.3);o.start();o.stop(audioCtx.currentTime+.3)}else if(type==='win'){[523,587,659,784,880].forEach((f,i)=>{const o2=audioCtx.createOscillator(),g2=audioCtx.createGain();o2.connect(g2);g2.connect(audioCtx.destination);g2.gain.value=.08;o2.frequency.value=f;o2.type='sine';g2.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(i*.15)+.3);o2.start(audioCtx.currentTime+i*.15);o2.stop(audioCtx.currentTime+(i*.15)+.3)})}}catch(e){}}
+
+// === CONFETTI ===
+function launchConfetti(){const c=document.getElementById('confettiContainer'),colors=['#ff6b9d','#ffd60a','#52b788','#0077b6','#7b2cbf','#fb8500','#e63946'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'%';d.style.background=colors[~~(Math.random()*colors.length)];d.style.width=(Math.random()*10+5)+'px';d.style.height=(Math.random()*10+5)+'px';d.style.borderRadius=Math.random()>.5?'50%':'2px';d.style.animationDuration=(Math.random()*2+1.5)+'s';d.style.animationDelay=Math.random()+'s';c.appendChild(d)}setTimeout(()=>{c.innerHTML=''},4000)}
+
+// === NAVIGATION ===
+function goHome(){document.querySelectorAll('.activity-screen,.result-screen').forEach(e=>e.classList.remove('active'));document.getElementById('homeScreen').style.display='flex';document.getElementById('scoreDisplay').classList.remove('show')}
+function startActivity(t){document.getElementById('homeScreen').style.display='none';document.querySelectorAll('.activity-screen,.result-screen').forEach(e=>e.classList.remove('active'));document.getElementById('activity-'+t).classList.add('active');document.getElementById('scoreDisplay').classList.add('show');window.scrollTo(0,0);({quiz:initQuiz,scientists:initMatchGame,dragdrop:initDragDrop,hypothesis:initHypothesis,emotions:initEmotions,truefalse:initTrueFalse})[t]()}
+function showResult(correct,total){document.querySelectorAll('.activity-screen').forEach(e=>e.classList.remove('active'));document.getElementById('resultScreen').classList.add('active');const pct=Math.round(correct/total*100),stars=pct>=90?3:pct>=60?2:pct>=30?1:0;document.getElementById('resultStars').innerHTML='&#11088;'.repeat(stars)+'<span style="opacity:.2">'+'&#11088;'.repeat(3-stars)+'</span>';document.getElementById('resultScore').textContent=`Você acertou ${correct} de ${total}!`;const msgs={3:'Incrível! Você é um verdadeiro cientista!',2:'Muito bom! Continue estudando!',1:'Bom começo! Que tal revisar e tentar de novo?',0:'Não desista! Todo cientista erra antes de acertar.'};document.getElementById('resultMessage').textContent=msgs[stars];document.getElementById('resultEmoji').innerHTML=`<img src="${IMG}${stars>=2?'trophy':'mascot'}.png" class="ill ill-trophy">`;document.getElementById('resultTitle').textContent=stars>=2?(stars===3?'Perfeito!':'Muito bem!'):(stars===1?'Bom trabalho!':'Continue tentando!');if(stars>=2){launchConfetti();playSound('win')}totalScore+=correct*10;updateScore();window.scrollTo(0,0)}
+function updateScore(){document.getElementById('scoreText').textContent=totalScore+' pontos'}
+
+// === QUIZ ===
+const quizQuestions=[
+    {img:'icon_quiz',question:'Como a ciência começa?',options:['Decorando as respostas de um livro','Fazendo perguntas sobre o que vemos ao nosso redor','Assistindo televisão o dia todo','Dormindo e sonhando com experiências'],correct:1,feedback:'A ciência começa quando ficamos CURIOSOS e fazemos PERGUNTAS sobre o mundo!'},
+    {img:'icon_hypothesis',question:'O que é uma HIPÓTESE?',options:['Uma resposta que imaginamos antes de investigar','O nome de um instrumento de laboratório','Uma prova de ciências','Um tipo de animal'],correct:0,feedback:'Uma hipótese é como um palpite inteligente — uma ideia para explicar algo!'},
+    {img:'scene_ice_melting',question:'O que é um MICROSCÓPIO?',options:['Um aparelho para ver coisas muito longe','Um aparelho para aumentar imagens muito pequenas','Um aparelho para ouvir sons baixos','Um aparelho para tirar fotos'],correct:1,feedback:'O microscópio aumenta coisas MUITO pequenas para podermos enxergá-las!'},
+    {img:'icon_scientists',question:'Onde os cientistas podem trabalhar?',options:['Só em laboratórios','Só em escolas','Em laboratórios, fábricas, matas, rios e ao ar livre!','Só dentro de casa'],correct:2,feedback:'Os cientistas trabalham em MUITOS lugares: laboratórios, fábricas, matas e rios!'},
+    {img:'icon_oldmodern',question:'Quais ferramentas os cientistas de HOJE usam?',options:['Apenas livros e cadernos','Computadores, robôs, fotos e programas de alta tecnologia','Apenas lupa e pincel','Apenas microscópios'],correct:1,feedback:'Hoje os cientistas usam muitas ferramentas modernas: computadores, robôs e muito mais!'},
+    {img:'mascot',question:'O que todo cientista precisa ter?',options:['Um jaleco branco','Curiosidade, vontade de fazer perguntas e investigar','Um laboratório grande','Muitos livros caros'],correct:1,feedback:'O segredo é ter CURIOSIDADE, fazer PERGUNTAS e INVESTIGAR!'}
+];
+let quizState={current:0,correct:0};
+function initQuiz(){quizState={current:0,correct:0};renderQuiz()}
+function renderQuiz(){const c=document.getElementById('quizContainer');c.innerHTML='';if(quizState.current>=quizQuestions.length)return showResult(quizState.correct,quizQuestions.length);const q=quizQuestions[quizState.current];document.getElementById('quizProgressFill').style.width=(quizState.current/quizQuestions.length*100)+'%';document.getElementById('quizProgressText').textContent=`${quizState.current} de ${quizQuestions.length}`;const L=['A','B','C','D'];c.innerHTML=`<div class="quiz-card"><span class="quiz-question-number">Pergunta ${quizState.current+1} de ${quizQuestions.length}</span><div class="quiz-illustration"><img src="${IMG}${q.img}.png" class="ill ill-scene" alt=""></div><div class="quiz-question">${q.question}</div><div class="quiz-options">${q.options.map((o,i)=>`<div class="quiz-option" onclick="answerQuiz(${i},this)"><span class="option-letter">${L[i]}</span><span>${o}</span></div>`).join('')}</div><div class="quiz-feedback" id="quizFb"><span class="feedback-icon"></span><span></span></div><button class="btn-next" id="quizNext" onclick="quizState.current++;renderQuiz();window.scrollTo({top:0,behavior:'smooth'})">Próxima &#8594;</button></div>`}
+function answerQuiz(i,el){const q=quizQuestions[quizState.current],opts=document.querySelectorAll('.quiz-option'),fb=document.getElementById('quizFb');opts.forEach(o=>o.classList.add('disabled'));if(i===q.correct){el.classList.add('correct');quizState.correct++;totalScore+=10;updateScore();playSound('correct');fb.className='quiz-feedback show correct';fb.children[0].textContent='✅'}else{el.classList.add('wrong');opts[q.correct].classList.add('correct');playSound('wrong');fb.className='quiz-feedback show wrong';fb.children[0].textContent='💡'}fb.children[1].textContent=q.feedback;document.getElementById('quizNext').classList.add('show')}
+
+// === MATCHING ===
+const matchData=[
+    {scientist:'Biólogo',img:'scientist_biologist',study:'Animais e plantas',studyImg:'study_animals'},
+    {scientist:'Astrônomo',img:'scientist_astronomer',study:'Estrelas e planetas',studyImg:'study_stars'},
+    {scientist:'Médico',img:'scientist_doctor',study:'Corpo humano',studyImg:'study_body'},
+    {scientist:'Químico',img:'scientist_chemist',study:'Substâncias e materiais',studyImg:'study_substances'},
+    {scientist:'Geólogo',img:'scientist_geologist',study:'Rochas e solo',studyImg:'study_rocks'}
+];
+let matchState={selected:null,matched:0,correct:0};
+function initMatchGame(){matchState={selected:null,matched:0,correct:0};const c=document.getElementById('matchContainer');const sh=[...matchData].sort(()=>Math.random()-.5);c.innerHTML=`<div class="match-grid"><div><div class="match-column-title match-left-title">Cientista</div>${matchData.map((m,i)=>`<div class="match-item" data-type="s" data-i="${i}" onclick="selectMatch(this)" style="margin-bottom:12px"><div class="match-icon"><img src="${IMG}${m.img}.png" class="ill ill-match" alt=""></div>${m.scientist}</div>`).join('')}</div><div><div class="match-column-title match-right-title">O que estuda</div>${sh.map(m=>{const idx=matchData.findIndex(d=>d.scientist===m.scientist);return`<div class="match-item" data-type="t" data-i="${idx}" onclick="selectMatch(this)" style="margin-bottom:12px"><div class="match-icon"><img src="${IMG}${m.studyImg}.png" class="ill ill-match" alt=""></div>${m.study}</div>`}).join('')}</div></div>`;updateMatchProg()}
+function selectMatch(el){if(el.classList.contains('matched'))return;const t=el.dataset.type,i=+el.dataset.i;if(!matchState.selected){el.classList.add('selected');matchState.selected={el,t,i}}else{if(matchState.selected.t===t){matchState.selected.el.classList.remove('selected');el.classList.add('selected');matchState.selected={el,t,i}}else{if(matchState.selected.i===i){matchState.selected.el.classList.remove('selected');matchState.selected.el.classList.add('matched');el.classList.add('matched');matchState.matched++;matchState.correct++;totalScore+=10;updateScore();playSound('correct');updateMatchProg();if(matchState.matched===matchData.length)setTimeout(()=>showResult(matchState.correct,matchData.length),800)}else{el.classList.add('wrong-match');matchState.selected.el.classList.add('wrong-match');playSound('wrong');const s=matchState.selected.el;setTimeout(()=>{el.classList.remove('wrong-match');s.classList.remove('wrong-match','selected')},600)}matchState.selected=null}}}
+function updateMatchProg(){document.getElementById('matchProgressFill').style.width=(matchState.matched/matchData.length*100)+'%';document.getElementById('matchProgressText').textContent=`${matchState.matched} de ${matchData.length}`}
+
+// === DRAG & DROP ===
+const dragItems=[
+    {name:'Computador',img:'obj_computador',category:'moderno'},
+    {name:'Pena de escrever',img:'obj_pena',category:'antigo'},
+    {name:'Robô',img:'obj_robo',category:'moderno'},
+    {name:'Vela',img:'obj_vela',category:'antigo'},
+    {name:'Lupa',img:'obj_lupa',category:'antigo'},
+    {name:'Satélite',img:'obj_satelite',category:'moderno'},
+    {name:'Carroça',img:'obj_carroca',category:'antigo'},
+    {name:'Microscópio digital',img:'obj_microscopio',category:'moderno'}
+];
+let dragState={sel:null,placed:0,correct:0};
+function initDragDrop(){dragState={sel:null,placed:0,correct:0};const c=document.getElementById('dragContainer');const sh=[...dragItems].sort(()=>Math.random()-.5);c.innerHTML=`<div class="drag-instruction">Toque em um objeto e depois toque na caixa correta!</div><div class="drag-items-pool" id="dragPool">${sh.map(item=>{const idx=dragItems.indexOf(item);return`<div class="drag-item" data-i="${idx}" onclick="selDrag(this)"><img src="${IMG}${item.img}.png" class="ill ill-obj" alt=""> ${item.name}</div>`}).join('')}</div><div class="drop-zones"><div class="drop-zone zone-antigo" onclick="dropIn('antigo')"><div class="drop-zone-title"><img src="${IMG}obj_vela.png" class="ill ill-obj-sm" alt="" style="display:inline;vertical-align:middle"> Objetos Antigos</div><div class="drop-zone-items" id="zoneAntigo"></div></div><div class="drop-zone zone-moderno" onclick="dropIn('moderno')"><div class="drop-zone-title"><img src="${IMG}obj_robo.png" class="ill ill-obj-sm" alt="" style="display:inline;vertical-align:middle"> Objetos Modernos</div><div class="drop-zone-items" id="zoneModerno"></div></div></div>`;updateDragProg()}
+function selDrag(el){document.querySelectorAll('.drag-item').forEach(d=>d.classList.remove('selected-drag'));el.classList.add('selected-drag');dragState.sel=el;document.querySelectorAll('.drop-zone').forEach(z=>z.classList.add('highlight'))}
+function dropIn(zone){if(!dragState.sel)return;const idx=+dragState.sel.dataset.i,item=dragItems[idx],ok=item.category===zone;dragState.sel.classList.add('placed');dragState.sel.classList.remove('selected-drag');document.querySelectorAll('.drop-zone').forEach(z=>z.classList.remove('highlight'));const d=document.createElement('div');d.className='dropped-item'+(ok?'':' wrong-place');d.innerHTML=`<img src="${IMG}${item.img}.png" class="ill ill-obj-sm" alt="" style="display:inline;vertical-align:middle"> ${item.name} ${ok?'✅':'❌'}`;document.getElementById(zone==='antigo'?'zoneAntigo':'zoneModerno').appendChild(d);if(ok){dragState.correct++;totalScore+=10;updateScore();playSound('correct')}else playSound('wrong');dragState.placed++;dragState.sel=null;updateDragProg();if(dragState.placed===dragItems.length)setTimeout(()=>showResult(dragState.correct,dragItems.length),800)}
+function updateDragProg(){document.getElementById('dragProgressFill').style.width=(dragState.placed/dragItems.length*100)+'%';document.getElementById('dragProgressText').textContent=`${dragState.placed} de ${dragItems.length}`}
+
+// === HYPOTHESIS ===
+const hypQuestions=[
+    {scenario:'Uma planta no jardim da escola parou de crescer.',img:'scene_plant',question:'Qual poderia ser uma boa hipótese?',options:['A planta não está recebendo água suficiente.','A planta decidiu parar de crescer sozinha.','A planta quer voltar a ser semente.','A planta está com preguiça.'],correct:0,feedback:'Boa hipótese! Podemos investigar se a planta precisa de mais água!'},
+    {scenario:'Seu cachorro late toda vez que a campainha toca.',img:'scene_dog_barking',question:'Qual seria uma hipótese para explicar isso?',options:['O cachorro quer abrir a porta.','O cachorro se assusta ou fica animado com o barulho.','O cachorro sabe cantar.','O cachorro não gosta da campainha porque ela é feia.'],correct:1,feedback:'O som pode assustar ou animar o cachorro. Podemos observar se ele abana o rabo!'},
+    {scenario:'O gelo que estava no copo derreteu.',img:'scene_ice_melting',question:'Qual hipótese explica por que o gelo derreteu?',options:['O gelo ficou cansado de ser gelado.','O gelo quis virar água para nadar.','O calor do ambiente fez o gelo derreter.','Alguém pediu para o gelo derreter.'],correct:2,feedback:'O calor esquenta o gelo e ele vira água. Podemos testar colocando gelo na geladeira e fora dela!'},
+    {scenario:'As folhas de uma árvore ficaram amarelas no outono.',img:'scene_autumn_leaves',question:'Qual hipótese podemos criar?',options:['A árvore pintou as folhas de amarelo.','Alguém jogou tinta amarela nas folhas.','A árvore está doente e vai morrer.','A mudança do tempo e menos luz do sol fez as folhas mudarem de cor.'],correct:3,feedback:'No outono, com menos sol e mais frio, as folhas mudam de cor naturalmente!'}
+];
+let hypState={current:0,correct:0};
+function initHypothesis(){hypState={current:0,correct:0};renderHyp()}
+function renderHyp(){const c=document.getElementById('hypothesisContainer');c.innerHTML='';if(hypState.current>=hypQuestions.length)return showResult(hypState.correct,hypQuestions.length);const q=hypQuestions[hypState.current];document.getElementById('hypProgressFill').style.width=(hypState.current/hypQuestions.length*100)+'%';document.getElementById('hypProgressText').textContent=`${hypState.current} de ${hypQuestions.length}`;c.innerHTML=`<div class="hypothesis-card"><span class="quiz-question-number">Situação ${hypState.current+1} de ${hypQuestions.length}</span><div class="hypothesis-scenario"><div class="scenario-icon"><img src="${IMG}${q.img}.png" class="ill ill-scene" alt=""></div><div class="scenario-text">${q.scenario}</div></div><div class="hypothesis-label">💡 ${q.question}</div><div class="hypothesis-options">${q.options.map((o,i)=>`<div class="hypothesis-option" onclick="answerHyp(${i},this)">${o}</div>`).join('')}</div><div class="quiz-feedback" id="hypFb"><span class="feedback-icon"></span><span></span></div><button class="btn-next" id="hypNext" onclick="hypState.current++;renderHyp();window.scrollTo({top:0,behavior:'smooth'})">Próxima &#8594;</button></div>`}
+function answerHyp(i,el){const q=hypQuestions[hypState.current],opts=document.querySelectorAll('.hypothesis-option'),fb=document.getElementById('hypFb');opts.forEach(o=>o.style.pointerEvents='none');if(i===q.correct){el.classList.add('correct');hypState.correct++;totalScore+=10;updateScore();playSound('correct');fb.className='quiz-feedback show correct';fb.children[0].textContent='✅'}else{el.classList.add('wrong');opts[q.correct].classList.add('correct');playSound('wrong');fb.className='quiz-feedback show wrong';fb.children[0].textContent='💡'}fb.children[1].textContent=q.feedback;document.getElementById('hypNext').classList.add('show')}
+
+// === EMOTIONS ===
+const emotionScenes=[
+    {img:'scene_gift',text:'Você ganhou um presente de aniversário surpresa!',correct:'feliz',feedback:'Ganhar um presente nos deixa FELIZES! Nosso rosto abre um sorriso bem grande!'},
+    {img:'scene_bigdog',text:'Um cachorro muito grande apareceu correndo na sua direção!',correct:'medo',feedback:'Quando algo nos assusta, sentimos MEDO. Nossos olhos ficam bem abertos!'},
+    {img:'scene_brokentoy',text:'Alguém quebrou seu brinquedo favorito de propósito.',correct:'bravo',feedback:'Quando alguém faz algo que nos irrita, ficamos BRAVOS. As sobrancelhas ficam juntas!'},
+    {img:'scene_party',text:'Sua família organizou uma festa surpresa para você!',correct:'surpreso',feedback:'Quando algo inesperado acontece, ficamos SURPRESOS! Boca e olhos bem abertos!'},
+    {img:'scene_friend_moving',text:'Seu melhor amigo vai mudar de cidade.',correct:'triste',feedback:'Quando perdemos alguém importante, ficamos TRISTES. Os cantos da boca vão para baixo.'},
+    {img:'scene_boring_class',text:'A aula está muito longa e nada interessante acontece.',correct:'entediado',feedback:'Quando nada nos interessa, ficamos ENTEDIADOS. O rosto fica sem expressão!'}
+];
+const emoBtns=[
+    {name:'Feliz',value:'feliz',img:'face_happy'},
+    {name:'Bravo(a)',value:'bravo',img:'face_angry'},
+    {name:'Com Medo',value:'medo',img:'face_scared'},
+    {name:'Surpreso(a)',value:'surpreso',img:'face_surprised'},
+    {name:'Triste',value:'triste',img:'face_sad'},
+    {name:'Entediado(a)',value:'entediado',img:'face_bored'}
+];
+let emoState={current:0,correct:0};
+function initEmotions(){emoState={current:0,correct:0};renderEmo()}
+function renderEmo(){const c=document.getElementById('emotionContainer');c.innerHTML='';if(emoState.current>=emotionScenes.length)return showResult(emoState.correct,emotionScenes.length);const s=emotionScenes[emoState.current];document.getElementById('emotionProgressFill').style.width=(emoState.current/emotionScenes.length*100)+'%';document.getElementById('emotionProgressText').textContent=`${emoState.current} de ${emotionScenes.length}`;c.innerHTML=`<div class="emotion-scene"><span class="quiz-question-number">Situação ${emoState.current+1} de ${emotionScenes.length}</span><div class="scene-illustration"><img src="${IMG}${s.img}.png" class="ill ill-scene" alt=""></div><div class="scene-text">${s.text}</div><div class="scene-text" style="font-size:.95rem;color:#666">Qual emoção você sentiria?</div><div class="emotion-options">${emoBtns.map(b=>`<div class="emotion-btn" onclick="answerEmo('${b.value}',this)" data-v="${b.value}"><div class="emotion-face"><img src="${IMG}${b.img}.png" class="ill ill-face-lg" alt=""></div><span class="emotion-name">${b.name}</span></div>`).join('')}</div><div class="quiz-feedback" id="emoFb"><span class="feedback-icon"></span><span></span></div><button class="btn-next" id="emoNext" onclick="emoState.current++;renderEmo();window.scrollTo({top:0,behavior:'smooth'})">Próxima &#8594;</button></div>`}
+function answerEmo(v,el){const s=emotionScenes[emoState.current],btns=document.querySelectorAll('.emotion-btn'),fb=document.getElementById('emoFb');btns.forEach(b=>b.style.pointerEvents='none');if(v===s.correct){el.classList.add('correct');emoState.correct++;totalScore+=10;updateScore();playSound('correct');fb.className='quiz-feedback show correct';fb.children[0].textContent='✅'}else{el.classList.add('wrong');btns.forEach(b=>{if(b.dataset.v===s.correct)b.classList.add('correct')});playSound('wrong');fb.className='quiz-feedback show wrong';fb.children[0].textContent='💡'}fb.children[1].textContent=s.feedback;document.getElementById('emoNext').classList.add('show')}
+
+// === TRUE/FALSE ===
+const tfData=[
+    {img:'face_happy',statement:'Os músculos do nosso rosto se mexem para mostrar nossas emoções.',answer:true,feedback:'Verdadeiro! Os músculos faciais criam expressões como sorrir e franzir!'},
+    {img:'icon_emotions',statement:'Todas as pessoas fazem a mesma cara quando estão felizes.',answer:true,feedback:'Verdadeiro! As expressões básicas são parecidas: quando felizes, sorrimos!'},
+    {img:'face_scared',statement:'Uma emoção é a resposta que nosso CÉREBRO dá quando vivemos alguma coisa.',answer:true,feedback:'Verdadeiro! O cérebro nos faz sentir alegria, medo ou tristeza!'},
+    {img:'face_angry',statement:'Nosso corpo NÃO mostra nada quando sentimos uma emoção — só o rosto muda.',answer:false,feedback:'Falso! O corpo TODO mostra emoções: ficamos arrepiados, pulamos de alegria...'},
+    {img:'face_surprised',statement:'Quando levamos um susto, os olhos ficam bem ABERTOS e a boca também.',answer:true,feedback:'Verdadeiro! A expressão de surpresa faz olhos e boca se abrirem!'},
+    {img:'face_sad',statement:'Sentir medo ou tristeza é errado e não devemos sentir essas emoções.',answer:false,feedback:'Falso! TODAS as emoções são normais! Medo nos protege, tristeza nos ajuda a valorizar.'},
+    {img:'icon_emotions',statement:'Nosso corpo pode mostrar o que sentimos MESMO sem falar nada com palavras.',answer:true,feedback:'Verdadeiro! Gestos e expressões comunicam sem precisar de palavras!'}
+];
+let tfState={current:0,correct:0};
+function initTrueFalse(){tfState={current:0,correct:0};renderTF()}
+function renderTF(){const c=document.getElementById('tfContainer');c.innerHTML='';if(tfState.current>=tfData.length)return showResult(tfState.correct,tfData.length);const s=tfData[tfState.current];document.getElementById('tfProgressFill').style.width=(tfState.current/tfData.length*100)+'%';document.getElementById('tfProgressText').textContent=`${tfState.current} de ${tfData.length}`;c.innerHTML=`<div class="tf-card"><span class="quiz-question-number">Frase ${tfState.current+1} de ${tfData.length}</span><div class="tf-illustration"><img src="${IMG}${s.img}.png" class="ill ill-scene" alt=""></div><div class="tf-statement">"${s.statement}"</div><div class="tf-buttons"><button class="tf-btn tf-btn-true" onclick="answerTF(true,this)">✅ Verdadeiro</button><button class="tf-btn tf-btn-false" onclick="answerTF(false,this)">❌ Falso</button></div><div class="quiz-feedback" id="tfFb"><span class="feedback-icon"></span><span></span></div><button class="btn-next" id="tfNext" onclick="tfState.current++;renderTF();window.scrollTo({top:0,behavior:'smooth'})">Próxima &#8594;</button></div>`}
+function answerTF(a,el){const s=tfData[tfState.current],btns=document.querySelectorAll('.tf-btn'),fb=document.getElementById('tfFb');btns.forEach(b=>b.disabled=true);if(a===s.answer){el.classList.add('correct');tfState.correct++;totalScore+=10;updateScore();playSound('correct');fb.className='quiz-feedback show correct';fb.children[0].textContent='✅'}else{el.classList.add('wrong');btns.forEach(b=>{if((b.classList.contains('tf-btn-true')&&s.answer)||(b.classList.contains('tf-btn-false')&&!s.answer))b.classList.add('correct')});playSound('wrong');fb.className='quiz-feedback show wrong';fb.children[0].textContent='💡'}fb.children[1].textContent=s.feedback;document.getElementById('tfNext').classList.add('show')}
+</script>
+</body>
+</html>
